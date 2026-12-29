@@ -1,0 +1,7 @@
+apple-foundation-mcp
+.build/
+.DS_Store
+*.dSYM/
+*.tmp
+__pycache__/
+*.py[cod]

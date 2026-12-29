@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-verify:
+    name: ${{ matrix.os }} · Syntax & Asset Verification
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify shell script syntax
+        run: |
+          sh -n build.sh
+          sh -n test.sh
+
+      - name: Run protocol & asset unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check Swift parser / compile if macOS 26+ FoundationModels SDK is present
+        if: runner.os == 'macOS'
+        run: |
+          swiftc --version
+          swiftc -parse main.swift
+          if xcrun --show-sdk-version | awk -F. '{exit !($1 >= 26)}'; then
+            ./build.sh
+          else
+            echo "Runner SDK < macOS 26; syntax parsed cleanly (-parse), full FoundationModels link skipped on older runner."
+          fi
