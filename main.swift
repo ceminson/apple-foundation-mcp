@@ -99,9 +99,14 @@ func detectPersonNames(_ text: String, onlyModified: Bool = false) async throws 
                         model: onDeviceModel(),
                         instructions: "Task: extract every personal name (given name and surname) appearing in the input text. Output each person exactly as spelled in the text, one per line. Do NOT output courts, organizations, cities, or institutions. Output nothing else."
                     )
+                    #if compiler(>=6.4)
+                    let genOpts = GenerationOptions(samplingMode: .greedy)
+                    #else
+                    let genOpts = GenerationOptions(sampling: .greedy)
+                    #endif
                     return try await session.respond(
                         to: sentence,
-                        options: GenerationOptions(samplingMode: .greedy)
+                        options: genOpts
                     ).content
                 }
             }
