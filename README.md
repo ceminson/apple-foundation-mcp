@@ -3,12 +3,16 @@
 > **~290 lines of pure Swift. ~166 KB native binary. Zero dependencies. Expose Apple's on-device `FoundationModels` (Apple Intelligence) LLM, relationship-preserving PII pseudonymizer, and Image Playground directly to Claude Code, Antigravity, Cursor, and any MCP client — with 0 bytes leaving your Mac.**
 
 [![CI](https://github.com/ceminson/apple-foundation-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ceminson/apple-foundation-mcp/actions/workflows/ci.yml)
-[![Swift](https://img.shields.io/badge/Swift-pure%20stdlib%20%2B%20FoundationModels-FA7343?style=flat)](main.swift)
-[![macOS 26+](https://img.shields.io/badge/macOS-26%2B%20Apple%20Silicon-0F172A?style=flat)](build.sh)
-[![License: MIT](https://img.shields.io/badge/license-MIT-D4B475?style=flat)](LICENSE)
+[![Swift](https://img.shields.io/badge/Swift-pure%20stdlib%20%2B%20FoundationModels-211B16?style=flat)](main.swift)
+[![macOS 26+](https://img.shields.io/badge/macOS-26%2B%20Apple%20Silicon-54473D?style=flat)](build.sh)
+[![License: MIT](https://img.shields.io/badge/license-MIT-B0180E?style=flat)](LICENSE)
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="apple-foundation-mcp On-Device Apple Silicon Architecture" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/architecture.svg" />
+    <img src="assets/architecture.svg" alt="apple-foundation-mcp On-Device Apple Silicon Architecture" width="100%" />
+  </picture>
 </p>
 
 ---
